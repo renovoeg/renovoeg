@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Renovo EG | الهندسة والحلول الكهربائية المتكاملة</title>
+    <meta name="description" content="رينوڤو إي جي - شريككم الهندسي للحلول الكهربائية المتكاملة، التحكم الآلي، وأنظمة التيار الخفيف في مصر. متخصصون في اللوحات الكهربائية والبرمجة الصناعية.">
+    <meta name="keywords" content="كهرباء، تحكم آلي، PLC، لوحات كهربائية، الإسكندرية، مقاولات كهربائية، تيار خفيف، إنذار حريق، كاميرات مراقبة">
+    <meta name="author" content="Renovo EG">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0a192f;
+            --secondary: #112240;
+            --accent: #e65100;
+            --text-light: #ccd6f6;
+            --white: #ffffff;
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; transition: 0.3s; }
+        body { margin: 0; font-family: var(--font-main); background: var(--white); color: var(--primary); line-height: 1.6; overflow-x: hidden; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .top-bar {
+            background: #050c16; color: white; padding: 12px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.9rem; border-bottom: 3px solid var(--accent);
+            flex-wrap: wrap; gap: 10px;
+        }
+        .top-bar a { color: white; text-decoration: none; margin-left: 10px; font-weight: 500; }
+        .top-bar i { color: var(--accent); margin-left: 5px; }
+
+        header {
+            background: var(--primary); padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        .logo img { height: 65px; filter: drop-shadow(0 0 8px var(--accent)); }
+        .nav-container { display: flex; align-items: center; gap: 20px; }
+        nav { display: flex; gap: 20px; }
+        nav a { color: white; text-decoration: none; font-weight: 600; font-size: 1rem; }
+        nav a:hover { color: var(--accent); }
+        .menu-btn { display: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+        .hero {
+            min-height: 80vh;
+            background: linear-gradient(rgba(10, 25, 47, 0.75), rgba(10, 25, 47, 0.85)), url('Untitled.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: white; padding: 40px 20px;
+        }
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); color: var(--accent); margin: 0; letter-spacing: 3px; }
+        .hero p { font-size: clamp(1.1rem, 4vw, 2rem); color: var(--text-light); margin: 25px 0; font-weight: 300; }
+        .hero .reg-num { font-size: 1rem; border: 2px solid var(--accent); padding: 8px 25px; border-radius: 30px; background: rgba(230, 81, 0, 0.1); }
+
+        .about-section { padding: 60px 8%; text-align: center; background: #f8f9fa; }
+        .about-section h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 20px; color: var(--primary); }
+        .accent-line { width: 80px; height: 5px; background: var(--accent); margin: 0 auto 30px; }
+        .about-content p { max-width: 1000px; margin: 0 auto; font-size: clamp(1.1rem, 3vw, 1.5rem); line-height: 1.8; color: #2d3436; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; padding: 40px 5%; }
+        .service-card {
+            background: var(--secondary); color: white; padding: 40px 25px;
+            border-radius: 20px; cursor: pointer; text-align: center;
+            border-bottom: 5px solid transparent;
+        }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--accent); background: #1a2e4d; }
+        .service-card i { font-size: 3rem; color: var(--accent); margin-bottom: 20px; }
+
+        .calc-container {
+            max-width: 800px; margin: 0 auto; background: rgba(255, 255, 255, 0.05);
+            padding: 30px; border-radius: 20px; backdrop-filter: blur(10px);
+            border: 1px solid rgba(230, 81, 0, 0.3); box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .calc-tabs { display: flex; gap: 10px; margin-bottom: 30px; justify-content: center; flex-wrap: wrap; }
+        .tab-btn { background: transparent; border: 1px solid var(--accent); color: white; padding: 10px 15px; border-radius: 10px; cursor: pointer; font-size: 0.85rem; }
+        .tab-btn.active { background: var(--accent); box-shadow: 0 0 15px var(--accent); }
+        .input-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; text-align: right; }
+        .input-group label { color: var(--text-light); font-size: 0.9rem; }
+        .input-group input, .input-group select { background: rgba(0,0,0,0.3); border: 1px solid #333; padding: 12px; color: white; border-radius: 8px; }
+        .result-box { margin-top: 20px; background: linear-gradient(45deg, #112240, #0a192f); padding: 20px; border-radius: 15px; text-align: center; border-right: 5px solid var(--accent); }
+        #result-value { font-size: 2rem; font-weight: bold; color: var(--accent); margin: 0 10px; }
+        .formula-info { margin-top: 20px; text-align: center; color: #8892b0; font-family: 'Courier New', Courier, monospace; font-size: 0.85rem; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .gallery-item { position: relative; width: 100%; padding-top: 56.25%; border-radius: 15px; overflow: hidden; background: #000; }
+        .gallery-item iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        .overlay { position: absolute; bottom: 15px; right: 15px; background: rgba(230, 81, 0, 0.8); padding: 5px 15px; border-radius: 5px; color: white; font-weight: bold; z-index: 2; font-size: 0.8rem; }
+
+        /* ----------- New Professional Footer Style ----------- */
+        footer {
+            background: linear-gradient(180deg, #0a192f 0%, #050c16 100%);
+            color: white; padding: 80px 5% 20px;
+            border-top: 6px solid var(--accent); position: relative;
+        }
+        .footer-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px; text-align: right; margin-bottom: 50px;
+        }
+        .footer-brand h2 { color: var(--accent); font-size: 1.8rem; margin-bottom: 20px; }
+        .footer-section h3 { color: var(--white); font-size: 1.2rem; margin-bottom: 25px; position: relative; padding-bottom: 10px; }
+        .footer-section h3::after { content: ''; position: absolute; bottom: 0; right: 0; width: 40px; height: 2px; background: var(--accent); }
+        
+        [dir="ltr"] .footer-section h3::after { right: auto; left: 0; }
+        [dir="ltr"] .footer-container { text-align: left; }
+
+        .footer-contacts div, .footer-contacts a { display: block; color: #8892b0; text-decoration: none; margin-bottom: 15px; font-size: 0.95rem; }
+        .footer-contacts a:hover { color: var(--accent); padding-right: 5px; }
+        .footer-contacts i { color: var(--accent); margin-left: 10px; width: 20px; text-align: center; }
+        [dir="ltr"] .footer-contacts i { margin-left: 0; margin-right: 10px; }
+
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a {
+            width: 45px; height: 45px; background: rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: white; font-size: 1.2rem; border: 1px solid rgba(230, 81, 0, 0.2);
+        }
+        .social-links a:hover { background: var(--accent); transform: translateY(-5px); color: white; }
+        .footer-bottom { padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; font-size: 0.85rem; color: #8892b0; }
+
+        /* Modal & Utils */
+        .modal { display: none; position: fixed; z-index: 9999; inset: 0; background: rgba(0,0,0,0.9); overflow-y: auto; padding: 20px; }
+        .modal-content { background: white; margin: 20px auto; padding: 40px; width: 100%; max-width: 800px; border-radius: 25px; position: relative; text-align: right; }
+        .close { position: absolute; left: 20px; top: 10px; font-size: 2.5rem; cursor: pointer; color: #333; }
+        .whatsapp-btn { position: fixed; bottom: 25px; right: 25px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; z-index: 2000; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+
+        @media (max-width: 768px) {
+            .menu-btn { display: block; }
+            nav { display: none; position: absolute; top: 100%; right: 0; width: 100%; background: var(--primary); flex-direction: column; padding: 20px; text-align: center; }
+            nav.active { display: flex; }
+            .footer-container { text-align: center; }
+            .footer-section h3::after { right: 50%; transform: translateX(50%); }
+            .social-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body id="mainBody">
+
+    <a href="https://wa.me/201107627962" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <div class="top-bar">
+        <div><i class="fas fa-envelope"></i> renovogroup.eg@gmail.com</div>
+        <div>
+            <i class="fas fa-phone"></i> <a href="tel:01107627962">01107627962</a>
+            <i class="fas fa-phone"></i> <a href="tel:01557127752">01557127752</a>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo"><img src="logo.png" alt="Renovo EG Logo"></div>
+        <div class="nav-container">
+            <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+            <nav id="navMenu">
+                <a href="#home" class="tr" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+                <a href="#about" class="tr" data-ar="من نحن" data-en="About Us">من نحن</a>
+                <a href="#services" class="tr" data-ar="الخدمات" data-en="Services">الخدمات</a>
+                <a href="#smart-calculator" class="tr" data-ar="المساعد الهندسي" data-en="Engineering Assistant">المساعد الهندسي</a>
+                <a href="#portfolio" class="tr" data-ar="أعمالنا" data-en="Portfolio">أعمالنا</a>
+            </nav>
+            <button onclick="toggleLanguage()" id="langBtn" style="background:var(--accent); border:none; color:white; padding:8px 20px; cursor:pointer; border-radius:8px; font-weight:bold;">English</button>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <h1 class="reveal">RENOVO EG</h1>
+        <p class="tr reveal" data-ar="الدقة في التنفيذ.. الابتكار في التحكم" data-en="Precision in Execution.. Innovation in Control">الدقة في التنفيذ.. الابتكار في التحكم</p>
+        <div class="reg-num tr reveal" data-ar="سجل تجاري: 76048" data-en="Commercial Register: 76048">سجل تجاري: 76048</div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="reveal">
+            <h2 class="tr" data-ar="من نحن" data-en="About Us">من نحن</h2>
+            <div class="accent-line"></div>
+            <div class="about-content">
+                <p class="tr" data-ar="رينوڤو إي جي هي شريككم الهندسي الموثوق في عالم الحلول الكهربائية المتكاملة. نحن نتخصص في تحويل التحديات التقنية إلى حلول ذكية ومستدامة من خلال فريق محترف من المهندسين والفنيين، ملتزمين بأعلى معايير الجودة والسلامة المهنية."
+                   data-en="Renovo EG is your trusted engineering partner in integrated electrical solutions. We specialize in transforming technical challenges into smart, sustainable solutions through a professional team of engineers and technicians, committed to the highest standards of quality and safety.">
+                   رينوڤو إي جي هي شريككم الهندسي الموثوق في عالم الحلول الكهربائية المتكاملة. نحن نتخصص في تحويل التحديات التقنية إلى حلول ذكية ومستدامة من خلال فريق محترف من المهندسين والفنيين، ملتزمين بأعلى معايير الجودة والسلامة المهنية.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="tr reveal" data-ar="خدماتنا الهندسية" data-en="Our Engineering Services" style="text-align: center; font-size: clamp(2rem, 5vw, 3rem); margin-top: 40px;">خدماتنا الهندسية</h2>
+        <div class="accent-line"></div>
+        <div class="services-grid">
+            <div class="service-card reveal" onclick="openModal('industrial')">
+                <i class="fas fa-industry"></i>
+                <h3 class="tr" data-ar="الأعمال الكهربائية الصناعية" data-en="Industrial Electrical">الأعمال الكهربائية الصناعية</h3>
+                <span class="tr" data-ar="عرض التفاصيل الكاملة ←" data-en="View Full Details ←">عرض التفاصيل الكاملة ←</span>
+            </div>
+            <div class="service-card reveal" onclick="openModal('panels')">
+                <i class="fas fa-bolt"></i>
+                <h3 class="tr" data-ar="أنظمة اللوحات الكهربائية" data-en="Electrical Panels">أنظمة اللوحات الكهربائية</h3>
+                <span class="tr" data-ar="عرض التفاصيل الكاملة ←" data-en="View Full Details ←">عرض التفاصيل الكاملة ←</span>
+            </div>
+            <div class="service-card reveal" onclick="openModal('automation')">
+                <i class="fas fa-robot"></i>
+                <h3 class="tr" data-ar="الكنترول والتحكم الآلي" data-en="Control & Automation">الكنترول والتحكم الآلي</h3>
+                <span class="tr" data-ar="عرض التفاصيل الكاملة ←" data-en="View Full Details ←">عرض التفاصيل الكاملة ←</span>
+            </div>
+            <div class="service-card reveal" onclick="openModal('low_current')">
+                <i class="fas fa-shield-alt"></i>
+                <h3 class="tr" data-ar="أنظمة التيار الخفيف" data-en="Low Current Systems">أنظمة التيار الخفيف</h3>
+                <span class="tr" data-ar="عرض التفاصيل الكاملة ←" data-en="View Full Details ←">عرض التفاصيل الكاملة ←</span>
+            </div>
+            <div class="service-card reveal" onclick="openModal('residential')">
+                <i class="fas fa-home"></i>
+                <h3 class="tr" data-ar="الأعمال السكنية والتجارية" data-en="Residential & Commercial">الأعمال السكنية والتجارية</h3>
+                <span class="tr" data-ar="عرض التفاصيل الكاملة ←" data-en="View Full Details ←">عرض التفاصيل الكاملة ←</span>
+            </div>
+            <div class="service-card reveal" onclick="openModal('additional')">
+                <i class="fas fa-clipboard-check"></i>
+                <h3 class="tr" data-ar="خدمات هندسية إضافية" data-en="Additional Services">خدمات هندسية إضافية</h3>
+                <span class="tr" data-ar="عرض التفاصيل الكاملة ←" data-en="View Full Details ←">عرض التفاصيل الكاملة ←</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="smart-calculator" style="padding: 80px 5%; background: #0a192f; color: white;">
+        <div class="reveal" style="text-align: center; margin-bottom: 40px;">
+            <h2 class="tr" data-ar="المساعد الهندسي الذكي" data-en="Smart Engineering Assistant" style="font-size: 2.5rem; color: var(--accent);">المساعد الهندسي الذكي</h2>
+            <div class="accent-line"></div>
+            <p class="tr" data-ar="أداة احترافية للتحويلات الكهربائية السريعة والدقيقة" data-en="Professional tool for fast and accurate electrical conversions">أداة احترافية للتحويلات الكهربائية السريعة والدقيقة</p>
+        </div>
+
+        <div class="calc-container reveal">
+            <div class="calc-tabs">
+                <button class="tab-btn active" onclick="switchCalc('kw-amp')">kW ↔ Amp</button>
+                <button class="tab-btn" onclick="switchCalc('hp-kw')">HP ↔ kW</button>
+                <button class="tab-btn" onclick="switchCalc('voltage-drop')">Voltage Drop</button>
+                <button class="tab-btn" onclick="switchCalc('capacitor')">Capacitor (KVAR)</button>
+            </div>
+            <div class="calc-card">
+                <div id="calc-content"></div>
+                <div id="result-area" class="result-box">
+                    <span id="result-label" class="tr" data-ar="النتيجة:" data-en="Result:">النتيجة:</span>
+                    <span id="result-value">0.00</span>
+                    <span id="result-unit"></span>
+                </div>
+            </div>
+            <div class="formula-info">
+                <i class="fas fa-microchip"></i>
+                <small id="formula-text"></small>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" style="background: #f1f2f6; padding: 60px 5%;">
+        <h2 class="tr reveal" data-ar="معرض المشاريع" data-en="Projects Gallery" style="text-align: center; font-size: clamp(2rem, 5vw, 3rem);">معرض المشاريع</h2>
+        <div class="accent-line"></div>
+        <div class="gallery-grid reveal">
+            <div class="gallery-item">
+                <iframe src="https://www.youtube.com/embed/kxEYwkg3mZM" allowfullscreen></iframe>
+                <div class="overlay">SMART GATE CONTROL</div>
+            </div>
+            <div class="gallery-item">
+                <iframe src="https://www.youtube.com/embed/4m85HSXDVhE" allowfullscreen></iframe>
+                <div class="overlay">ATS PANEL EXPLAINED</div>
+            </div>
+            <div class="gallery-item">
+                <iframe src="https://www.youtube.com/embed/lRLDu-b4dco" allowfullscreen></iframe>
+                <div class="overlay">LUXURY LIGHTING</div>
+            </div>
+            <div class="gallery-item">
+                <iframe src="https://www.youtube.com/embed/mrfjvxNV81U" allowfullscreen></iframe>
+                <div class="overlay">RESIDENTIAL WORKS</div>
+            </div>
+        </div>
+    </section>
+
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container reveal">
+            <div class="footer-section footer-brand">
+                <h2 class="tr" data-ar="رينوڤو إي جي" data-en="RENOVO EG">رينوڤو إي جي</h2>
+                <p class="tr" data-ar="شريككم الموثوق للحلول الهندسية والكهربائية المتكاملة. نجمع بين الخبرة والابتكار لنقدم أفضل الخدمات بجودة عالمية." 
+                   data-en="Your trusted partner for integrated engineering and electrical solutions. We combine expertise and innovation to provide top-tier services.">
+                   شريككم الموثوق للحلول الهندسية والكهربائية المتكاملة. نجمع بين الخبرة والابتكار لنقدم أفضل الخدمات بجودة عالمية.
+                </p>
+                <div class="social-links">
+                    <a href="https://facebook.com/profile.php?id=61571455017710" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/renovo_eg" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://tiktok.com/@renovo_eg" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://youtube.com/@Renovo-EG" target="_blank"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="tr" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h3>
+                <div class="footer-contacts">
+                    <a href="mailto:renovogroup.eg@gmail.com"><i class="fas fa-envelope"></i> renovogroup.eg@gmail.com</a>
+                    <div><i class="fas fa-phone"></i> 01107627962</div>
+                    <div><i class="fas fa-phone"></i> 01557127752</div>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="tr" data-ar="المقر الرئيسي" data-en="Headquarters">المقر الرئيسي</h3>
+                <div class="footer-contacts">
+                    <div class="tr" 
+                       data-ar="المبنى الإداري، مبنى رقم 5، مدينة المستقبل الجديدة، شارع ابن سلامة، فيكتوريا، الإسكندرية، مصر."
+                       data-en="Admin Building, No. 5, New Future City, Ibn Salama St, Victoria, Alexandria, Egypt.">
+                       <i class="fas fa-map-marker-alt"></i> المبنى الإداري، مبنى رقم 5، مدينة المستقبل الجديدة، شارع ابن سلامة، فيكتوريا، الإسكندرية، مصر.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Renovo EG. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'ar';
+        let currentMode = 'kw-amp';
+        
+        function toggleMenu() { document.getElementById('navMenu').classList.toggle('active'); }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.dir = currentLang === 'en' ? 'ltr' : 'rtl';
+            document.getElementById('mainBody').style.direction = currentLang === 'en' ? 'ltr' : 'rtl';
+            document.getElementById('langBtn').innerText = currentLang === 'en' ? 'العربية' : 'English';
+            document.querySelectorAll('.tr').forEach(el => { el.innerText = el.getAttribute(`data-${currentLang}`); });
+            switchCalc(currentMode);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        const details = {
+            'industrial': {
+                ar: { title: "الأعمال الكهربائية الصناعية", content: "<ul><li>تنفيذ شبكات القوى للمصانع والمنشآت.</li><li>تمديد كابلات (LV / Control / Power).</li><li>تركيب Cable Trays و Cable Ladders.</li><li>توصيل وتشغيل خطوط الإنتاج والماكينات.</li><li>أنظمة التأريض الصناعي Earthing.</li></ul>" },
+                en: { title: "Industrial Electrical Works", content: "<ul><li>Power networks for factories.</li><li>Cable laying (LV / Control / Power).</li><li>Cable Trays & Ladders installation.</li><li>Production line commissioning.</li><li>Industrial Earthing systems.</li></ul>" }
+            },
+            'panels': {
+                ar: { title: "أنظمة اللوحات الكهربائية", content: "<ul><li>تصميم لوحات MDB / SMDB / Final DB.</li><li>لوحات التحكم في المحركات MCC.</li><li>دوائر DOL – Star/Delta – VFD.</li><li>لوحات ATS و MTS الأوتوماتيكية.</li><li>لوحات تحسين معامل القدرة PF Panels.</li></ul>" },
+                en: { title: "Electrical Panels Systems", content: "<ul><li>MDB / SMDB / Final DB Design.</li><li>Motor Control Centers (MCC).</li><li>DOL – Star/Delta – VFD Panels.</li><li>ATS & MTS Systems.</li><li>Power Factor Correction Panels.</li></ul>" }
+            },
+            'automation': {
+                ar: { title: "التحكم والتحكم الآلي", content: "<ul><li>تصميم أنظمة التحكم الصناعي.</li><li>برمجة أنظمة PLC.</li><li>أنظمة Automation لخطوط الإنتاج.</li><li>تركيب وتشغيل VDF / Inverters.</li></ul>" },
+                en: { title: "Control & Automation", content: "<ul><li>Industrial control system design.</li><li>PLC Programming.</li><li>Automation for production lines.</li><li>VDF / Inverters commissioning.</li></ul>" }
+            },
+            'low_current': {
+                ar: { title: "أنظمة التيار الخفيف", content: "<ul><li>كاميرات المراقبة CCTV.</li><li>أنظمة الشبكات Structured Cabling.</li><li>إنذار الحريق والسرقة Fire & Intrusion.</li><li>أنظمة التحكم في الدخول Access Control.</li></ul>" },
+                en: { title: "Low Current Systems", content: "<ul><li>CCTV Systems.</li><li>Structured Cabling & Networks.</li><li>Fire & Intrusion Alarms.</li><li>Access Control Systems.</li></ul>" }
+            },
+            'residential': {
+                ar: { title: "الأعمال السكنية والتجارية", content: "<ul><li>أعمال التأسيس الكهربائي الكامل.</li><li>أعمال التشطيب والإنارة الاحترافية.</li><li>تنفيذ لوحات التوزيع السكنية.</li></ul>" },
+                en: { title: "Residential & Commercial", content: "<ul><li>Full electrical infrastructure.</li><li>Finishing & Professional Lighting.</li><li>Residential distribution boards.</li></ul>" }
+            },
+            'additional': {
+                ar: { title: "خدمات هندسية إضافية", content: "<ul><li>إعداد المخططات التنفيذية Shop Drawings.</li><li>تقديم الاستشارات والحلول الهندسية.</li><li>الإشراف على التنفيذ وضمان الجودة.</li></ul>" },
+                en: { title: "Additional Services", content: "<ul><li>Shop Drawings preparation.</li><li>Engineering consultancy.</li><li>Construction supervision & QA.</li></ul>" }
+            }
+        };
+
+        function openModal(t) {
+            const d = details[t][currentLang];
+            document.getElementById('modalBody').innerHTML = `<h2>${d.title}</h2>${d.content}`;
+            document.getElementById('infoModal').style.display = "block";
+            document.body.style.overflow = "hidden";
+        }
+        function closeModal() { document.getElementById('infoModal').style.display = "none"; document.body.style.overflow = "auto"; }
+
+        const calcData = {
+            'kw-amp': {
+                html: {
+                    ar: `<div class="input-group"><label>القدرة (kW)</label><input type="number" id="input-val" oninput="calculate()"></div>
+                         <div class="input-group"><label>الجهد (V)</label><select id="voltage" onchange="calculate()"><option value="380">380V (3-Phase)</option><option value="220">220V (1-Phase)</option></select></div>
+                         <div class="input-group"><label>معامل القدرة (PF)</label><input type="number" id="pf" value="0.8" step="0.05" oninput="calculate()"></div>`,
+                    en: `<div class="input-group"><label>Power (kW)</label><input type="number" id="input-val" oninput="calculate()"></div>
+                         <div class="input-group"><label>Voltage (V)</label><select id="voltage" onchange="calculate()"><option value="380">380V (3-Phase)</option><option value="220">220V (1-Phase)</option></select></div>
+                         <div class="input-group"><label>Power Factor (PF)</label><input type="number" id="pf" value="0.8" step="0.05" oninput="calculate()"></div>`
+                },
+                formula: { ar: "I = P / (V × PF × 1.732)", en: "I = P / (V × PF × 1.732)" }
+            },
+            'hp-kw': {
+                html: {
+                    ar: `<div class="input-group"><label>القدرة (حصان HP)</label><input type="number" id="input-val" oninput="calculate()"></div>
+                         <div class="input-group"><label>تحويل إلى:</label><select id="target-type" onchange="calculate()"><option value="kw">kW</option><option value="amp">Amp (380V)</option></select></div>`,
+                    en: `<div class="input-group"><label>Power (HP)</label><input type="number" id="input-val" oninput="calculate()"></div>
+                         <div class="input-group"><label>Convert to:</label><select id="target-type" onchange="calculate()"><option value="kw">kW</option><option value="amp">Amp (380V)</option></select></div>`
+                },
+                formula: { ar: "1 HP = 0.746 kW", en: "1 HP = 0.746 kW" }
+            },
+            'voltage-drop': {
+                html: {
+                    ar: `<div class="input-group"><label>التيار (Amp)</label><input type="number" id="vd-amp" oninput="calculate()"></div>
+                         <div class="input-group"><label>طول الكابل (متر)</label><input type="number" id="vd-len" oninput="calculate()"></div>
+                         <div class="input-group"><label>مقطع الكابل (mm²)</label><input type="number" id="vd-size" placeholder="مثلاً 16" oninput="calculate()"></div>`,
+                    en: `<div class="input-group"><label>Current (Amp)</label><input type="number" id="vd-amp" oninput="calculate()"></div>
+                         <div class="input-group"><label>Distance (m)</label><input type="number" id="vd-len" oninput="calculate()"></div>
+                         <div class="input-group"><label>Cable Size (mm²)</label><input type="number" id="vd-size" placeholder="e.g. 16" oninput="calculate()"></div>`
+                },
+                formula: { ar: "VD = (1.732 × L × I × cosφ) / (56 × A)", en: "VD = (1.732 × L × I × cosφ) / (56 × A)" }
+            },
+            'capacitor': {
+                html: {
+                    ar: `<div class="input-group"><label>قدرة الحمل (kW)</label><input type="number" id="cap-kw" oninput="calculate()"></div>
+                         <div class="input-group"><label>معامل القدرة الحالي</label><input type="number" id="pf-now" value="0.7" oninput="calculate()"></div>
+                         <div class="input-group"><label>معامل القدرة المطلوب</label><input type="number" id="pf-target" value="0.95" oninput="calculate()"></div>`,
+                    en: `<div class="input-group"><label>Load Power (kW)</label><input type="number" id="cap-kw" oninput="calculate()"></div>
+                         <div class="input-group"><label>Current PF</label><input type="number" id="pf-now" value="0.7" oninput="calculate()"></div>
+                         <div class="input-group"><label>Target PF</label><input type="number" id="pf-target" value="0.95" oninput="calculate()"></div>`
+                },
+                formula: { ar: "Q(kVAR) = P × (tanφ1 - tanφ2)", en: "Q(kVAR) = P × (tanφ1 - tanφ2)" }
+            }
+        };
+
+        function switchCalc(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active');
+                if(b.innerText.toLowerCase().includes(mode.split('-')[0])) b.classList.add('active');
+            });
+            document.getElementById('calc-content').innerHTML = calcData[mode].html[currentLang];
+            document.getElementById('formula-text').innerText = (currentLang === 'ar' ? "المعادلة: " : "Formula: ") + calcData[mode].formula[currentLang];
+            calculate();
+        }
+
+        function calculate() {
+            let result = 0; let unit = "";
+            if (currentMode === 'kw-amp') {
+                const p = parseFloat(document.getElementById('input-val')?.value) || 0;
+                const v = parseFloat(document.getElementById('voltage').value);
+                const pf = parseFloat(document.getElementById('pf').value) || 0.8;
+                result = (v === 380) ? (p * 1000) / (v * pf * 1.732) : (p * 1000) / (v * pf);
+                unit = currentLang === 'ar' ? "أمبير" : "A";
+            } else if (currentMode === 'hp-kw') {
+                const hp = parseFloat(document.getElementById('input-val')?.value) || 0;
+                const target = document.getElementById('target-type').value;
+                if (target === 'kw') { result = hp * 0.746; unit = "kW"; }
+                else { result = (hp * 0.746 * 1000) / (380 * 0.8 * 1.732); unit = "A"; }
+            } else if (currentMode === 'voltage-drop') {
+                const i = parseFloat(document.getElementById('vd-amp')?.value) || 0;
+                const l = parseFloat(document.getElementById('vd-len')?.value) || 0;
+                const a = parseFloat(document.getElementById('vd-size')?.value) || 1;
+                result = (1.732 * l * i * 0.8) / (56 * a);
+                unit = "Volt";
+            } else if (currentMode === 'capacitor') {
+                const p = parseFloat(document.getElementById('cap-kw')?.value) || 0;
+                const pf1 = parseFloat(document.getElementById('pf-now')?.value) || 0.7;
+                const pf2 = parseFloat(document.getElementById('pf-target')?.value) || 0.95;
+                if(pf1 < 1 && pf2 < 1) {
+                    const tan1 = Math.tan(Math.acos(pf1));
+                    const tan2 = Math.tan(Math.acos(pf2));
+                    result = p * (tan1 - tan2);
+                }
+                unit = "kVAR";
+            }
+            document.getElementById('result-value').innerText = result.toFixed(2);
+            document.getElementById('result-unit').innerText = unit;
+        }
+
+        window.onload = () => { switchCalc('kw-amp'); };
+    </script>
+</body>
+</html>
